@@ -1,0 +1,16 @@
+{
+  "name": "inkling-whatsapp-bot",
+  "version": "1.0.0",
+  "description": "WhatsApp Cloud API bot: auto-replies to Click-to-WhatsApp ad leads with project info and branches follow-up messages based on user responses.",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1"
+  }
+}
