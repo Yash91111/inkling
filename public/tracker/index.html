@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inkling Design Team Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Design Team Tracker</h1>
+    <button id="newTaskBtn" class="btn btn-primary">+ New task</button>
+  </header>
+
+  <section id="stats" class="stats"></section>
+
+  <section class="chart-card">
+    <h2>Weekly output (tasks completed)</h2>
+    <div id="chart" class="chart"></div>
+  </section>
+
+  <section class="board" id="board">
+    <div class="column" data-status="todo">
+      <h3>To Do</h3>
+      <div class="cards" data-column="todo"></div>
+    </div>
+    <div class="column" data-status="in_progress">
+      <h3>In Progress</h3>
+      <div class="cards" data-column="in_progress"></div>
+    </div>
+    <div class="column" data-status="in_review">
+      <h3>In Review</h3>
+      <div class="cards" data-column="in_review"></div>
+    </div>
+    <div class="column" data-status="done">
+      <h3>Done</h3>
+      <div class="cards" data-column="done"></div>
+    </div>
+  </section>
+
+  <dialog id="newTaskDialog">
+    <form id="newTaskForm">
+      <h2>New task</h2>
+      <label>Title
+        <input type="text" name="title" required maxlength="200" />
+      </label>
+      <label>Type
+        <select name="type" required>
+          <option value="graphic">Graphic</option>
+          <option value="video">Video</option>
+        </select>
+      </label>
+      <label>Assignee
+        <select name="assignee" id="assigneeSelect" required></select>
+      </label>
+      <label>Due date (optional)
+        <input type="date" name="dueDate" />
+      </label>
+      <div class="dialog-actions">
+        <button type="button" id="cancelBtn" class="btn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

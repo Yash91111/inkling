@@ -1,5 +1,10 @@
 # inkling WhatsApp bot
 
+This repo also includes a standalone **Design Team Tracker** — see
+[Design Team Tracker](#design-team-tracker) below. It's independent of the
+WhatsApp bot (its own server, own port, no WhatsApp env vars needed).
+
+
 Automatically replies to prospects who click your Meta Click-to-WhatsApp ads:
 sends the right project's info, then branches into follow-up messages based
 on which button they tap.
@@ -130,3 +135,47 @@ Before running this at real volume, consider:
 - If you want idle-nudge follow-ups ("haven't heard back, still interested?")
   sent after a delay, you'll need a job scheduler (e.g. `node-cron` + a
   durable queue) plus an approved template for anything beyond 24 hours.
+
+## Design Team Tracker
+
+A lightweight tool for your graphic designer and video editor: a shared task
+board plus a productivity dashboard (turnaround time, weekly output,
+overdue work). It's a separate app from the WhatsApp bot above — own
+server, own port, no WhatsApp credentials required.
+
+### Run it
+
+```bash
+npm install     # if you haven't already
+npm run tracker
+```
+
+Open **http://localhost:4000** (or whatever `TRACKER_PORT` you set in
+`.env`). Everything two people need is on one page — no login, since it's
+built for a 2-3 person internal team.
+
+### How it works
+
+- **Board**: four columns — To Do, In Progress, In Review, Done. Add a task
+  with a title, type (graphic/video), assignee, and optional due date.
+  Moving a card to "In Progress" stamps a start time; moving it to "Done"
+  stamps a completion time and locks in that task's turnaround.
+- **Dashboard cards** (top of page), per person:
+  - Tasks completed this week
+  - Currently in progress / in review
+  - Average turnaround time (start → done)
+  - Overdue tasks (past due date, not yet done) — the number to watch
+- **Weekly output chart**: completed-task counts per person over the last
+  6 weeks, so you can see trend, not just a snapshot.
+
+### Making it fit your team
+
+- Edit `src/tracker/config.js` to use real names instead of "Graphic
+  Designer" / "Video Editor" (add more people the same way if the team
+  grows).
+- Data is stored in `data/tracker.json` (auto-created, gitignored) — same
+  pattern as the WhatsApp bot's conversation store. Fine for a small team;
+  swap for a real database if you need multi-machine access or backups.
+- Turnaround and overdue numbers are only meaningful if the team actually
+  moves cards as work happens — treat "move it when it moves" as the one
+  habit that makes the dashboard trustworthy.
